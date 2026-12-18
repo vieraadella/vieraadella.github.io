@@ -1,5 +1,5 @@
 :root{
-  --pink:#c9e2a1; --blue:#bde4ea; --green:#fca4da; --cream:#fffdf8; --ink:#2b1c1f;
+  --pink:#c9e2a1; --blue:#bde4ea; --green:#fca4da; --cream:#fffdf8; --ink:#2b1c1f;--yellow:#fcfcb4;
   --serif:'DM Serif Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'Space Mono',monospace;
 }
 *{box-sizing:border-box;margin:0}
@@ -43,23 +43,23 @@ nav ul a{text-decoration:none}nav ul a:hover{text-decoration:underline}
 .bio p{max-width:540px;margin-bottom:22px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:24px;max-width:560px}
 .facts div{border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;background:#fff}
-.facts div:nth-child(1){background:var(--blue)}.facts div:nth-child(2){background:var(--green)}.facts div:nth-child(3){background:var(--pink)}
+.facts div:nth-child(1){background:var(--blue)}.facts div:nth-child(2){background:var(--green)}.facts div:nth-child(3){background:var(--pink)}.facts div:nth-child(4){background:var(--yellow)}
 .facts dt{font:.7rem var(--mono)}.facts dd{margin:0;font-weight:500;font-size:.95rem}
 @media(max-width:720px){.bio{grid-template-columns:1fr;gap:28px;padding-top:50px}.photo{max-width:280px}}
 
 /* hero */
 .hero{text-align:center;padding:60px 0 70px;position:relative}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,9vw,6.4rem);line-height:.98;letter-spacing:-.02em}
-.hl{background:var(--pink);padding:0 .12em;box-decoration-break:clone}
+.hl{background:var(--green);padding:0 .10em;box-decoration-break:clone}
 .hero p{max-width:520px;margin:22px auto 28px;font-size:1.08rem}
-.tag{display:inline-block;font:.72rem/1.3 var(--mono);background:var(--blue);padding:6px 10px;border-radius:4px;transform:rotate(-3deg);margin-bottom:22px}
-.tag.pink{background:var(--pink)}.tag.green{background:var(--green)}
+.tag{display:inline-block;font:.72rem/1.3 var(--mono);background:var(--yellow);padding:6px 10px;border-radius:4px;transform:rotate(-3deg);margin-bottom:22px}
+.tag.pink{background:var(--pink)}.tag.green{background:var(--green)}.tag.yellow{background:var(--yellow)}
 .stk{position:absolute;font-size:2.4rem;animation:bob 4s ease-in-out infinite}
 .s1{left:4%;top:90px}.s2{right:5%;top:130px;animation-delay:1s}.s3{left:12%;bottom:40px;animation-delay:2s}.s4{right:12%;bottom:30px;animation-delay:.5s}
 @keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
 
 /* marquee */
-.marquee{background:var(--green);border-block:1.5px solid var(--ink);overflow:hidden;white-space:nowrap;font:.78rem var(--mono);padding:9px 0}
+.marquee{background:var(--pink);border-block:1.5px solid var(--ink);overflow:hidden;white-space:nowrap;font:.78rem var(--mono);padding:9px 0}
 .marquee div{display:inline-block;animation:slide 28s linear infinite}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -100,14 +100,14 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);lin
 
 /* tools */
 .tools{display:flex;flex-wrap:wrap;gap:10px}
-.tools span{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;background:#ffc2f8;font-weight:500}
-.tools span:nth-child(3n+1){background:var(--pink)}.tools span:nth-child(3n+2){background:var(--blue)}.tools span:nth-child(3n){background:var(--green)}
+.tools span{border:1.5px solid var(--ink);border-radius:999px;padding:10px 10px;background:var(--yellow);font-weight:500}
+.tools span:nth-child(3n+1){background:var(--pink)}.tools span:nth-child(3n+2){background:var(--blue)}.tools span:nth-child(3n){background:var(--green)}.tools span:nth-child(4n){background:var(--yellow)}
 
 /* contact */
 .contact{background:var(--blue);border-top:1.5px solid var(--ink)}
 .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
 .btn{border:1.5px solid var(--ink);border-radius:999px;padding:16px;text-align:center;font-weight:500;text-decoration:none;background:var(--cream);transition:transform .15s}
-.btn:nth-child(1){background:var(--pink)}.btn:nth-child(3){background:var(--green)}
+.btn:nth-child(1){background:var(--pink)}.btn:nth-child(2){background:var(--green)}.btn:nth-child(3){background:var(--blue)}.btn:nth-child(4){background:var(--yellow)}
 .btn:hover{transform:translateY(-3px)}
 footer{text-align:center;font:.75rem var(--mono);padding:20px;background:var(--cream);border-top:1.5px solid var(--ink)}
 
@@ -182,4 +182,339 @@ footer{text-align:center;font:.75rem var(--mono);padding:20px;background:var(--c
 .w-blue{background:repeating-linear-gradient(45deg,#cfe3ff,#cfe3ff 14px,#bcd6fa 14px,#bcd6fa 15px)}
 .work+.work{border-top:0}
 .w-pink{background:repeating-linear-gradient(45deg,#ffd9e6,#ffd9e6 14px,#ffc3d5 14px,#ffc3d5 15px)}
+.w-yellow{background:repeating-linear-gradient(45deg,#fdfcb4,#fdfcb4 14px,#fcfb9d 14px,#fcfb9d 15px)}
 .work+.work{border-top:0}
+
+/* ---------- Dasar anti-geser-samping ---------- */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { overflow-x: clip; }
+img { max-width: 100%; }
+section[id], header[id], div[id] { scroll-margin-top: 110px; }
+
+/* ---------- 1) AWARDS & CERTIFICATES ---------- */
+#awards .sub {
+  font-family: 'Space Mono', monospace;
+  font-size: .95rem;
+  text-transform: lowercase;
+  letter-spacing: .04em;
+  margin: 44px 0 18px;
+}
+.award-grid, .cert-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.award, .cert {
+  background: #fffdf8;
+  border: 2px solid #2b2224;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 6px 6px 0 #2b2224;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+.award.a-green { background: #cde2a4; }
+.award.a-blue  { background: #d0e0fb; }
+.award.a-pink  { background: #f6c5e3; }
+.award.a-yellow { background: #fdfcb4; }
+.award .medal { font-size: 2.2rem; line-height: 1; margin-bottom: 8px; }
+.award h4, .cert h4 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin: 0;
+}
+.award .org, .cert .org { margin: 0; opacity: .8; font-size: .95rem; }
+.award .year, .cert .year {
+  align-self: flex-start;
+  font-family: 'Space Mono', monospace;
+  font-size: .8rem;
+  border: 2px solid #2b2224;
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin-top: 8px;
+  background: #fffdf8;
+}
+.cert .pill { margin-top: 12px; align-self: flex-start; }
+.cert-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 2px solid #2b2224;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: .75rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.cert-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 2) RESPONSIVE: TABLET (<= 900px) ---------- */
+@media (max-width: 900px) {
+  .award-grid, .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .work-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .cards { grid-template-columns: 1fr !important; }
+  .bio.wrap { grid-template-columns: 1fr !important; text-align: center; justify-items: center; gap: 28px; }
+  .bio .facts { text-align: left; }
+}
+
+/* ---------- 3) RESPONSIVE: HP (<= 640px) ---------- */
+@media (max-width: 640px) {
+  section[id], header[id], div[id] { scroll-margin-top: 130px; }
+
+  /* Navbar: logo + tombol di baris atas, menu di baris bawah */
+  nav {
+    flex-wrap: wrap !important;
+    row-gap: 8px;
+    padding: 10px 14px !important;
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+    width: auto !important;
+    max-width: calc(100% - 24px) !important;
+  }
+  nav .logo { font-size: 1.6rem; }
+  nav ul {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 14px !important;
+    flex-wrap: wrap;
+    font-size: .8rem;
+  }
+  nav .pill { font-size: .85rem; padding: 6px 12px !important; }
+
+  /* Jarak antar section & container */
+  .wrap { padding-left: 18px !important; padding-right: 18px !important; }
+  section { padding-top: 56px; padding-bottom: 56px; }
+  .bio.wrap { padding-top: 140px !important; }
+  .hero.wrap { padding-top: 40px !important; padding-bottom: 40px !important; }
+
+  /* Tipografi */
+  .hero h1 { font-size: clamp(2.1rem, 10.5vw, 3rem) !important; line-height: 1.08; }
+  .hero h1 .hl { display: inline; padding: 0 6px; }
+  .hero p { font-size: 1rem; }
+  h2 { font-size: clamp(1.8rem, 8vw, 2.4rem) !important; line-height: 1.1; }
+  .bio h1 { font-size: clamp(2rem, 9vw, 2.6rem) !important; }
+  .lead { font-size: 1rem; }
+
+  /* Foto & stiker */
+  .photo { width: min(240px, 70vw) !important; }
+  .stk { font-size: 1.3rem !important; opacity: .9; }
+
+  /* Tombol */
+  .pill { font-size: .9rem; padding: 8px 16px; }
+  .bio .pill { margin: 4px 4px 0; }
+
+  /* Mockup UI/UX */
+  .mock { max-width: 100%; margin: 0 auto; }
+  .mock-phones {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px !important;
+    justify-items: center;
+  }
+  .mock-phones .phone {
+    width: 100% !important;
+    max-width: 170px;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  /* Rail desain grafis: kartu lebih lebar & bisa digeser */
+  .rail-head { flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .rail.frames { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .rail.frames .frame { flex: 0 0 74% !important; scroll-snap-align: start; }
+
+  /* Social media: tiap akun hampir selebar layar */
+  .accounts { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .accounts .account { flex: 0 0 92% !important; min-width: 0; scroll-snap-align: start; }
+  .acc-head { flex-direction: column !important; align-items: flex-start !important; gap: 12px; }
+  .phones { gap: 8px !important; }
+  .phones figure { min-width: 0; flex: 1 1 0; }
+  .phones .phone { width: 100% !important; }
+  .phones figcaption { font-size: .7rem; }
+
+  /* Tools & kontak */
+  .tools { gap: 8px; }
+  .tools span { font-size: .85rem; padding: 6px 12px; }
+  .contact .btns { flex-direction: column; align-items: stretch; }
+  .contact .btn { text-align: center; width: 100%; }
+
+  /* Awards & certificates */
+  .award-grid, .cert-grid { grid-template-columns: 1fr; gap: 18px; }
+  .award, .cert { box-shadow: 4px 4px 0 #2b2224; padding: 18px; }
+
+  /* Marquee */
+  .marquee { font-size: .8rem; }
+}
+
+/* ---------- Sertifikat: auto-scroll ke samping ---------- */
+.cert-grid.is-marquee {
+  display: block;
+  overflow: hidden;
+  padding: 8px 10px 16px;   /* ruang supaya bayangan kartu tidak terpotong */
+}
+.cert-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: certScroll var(--cert-duration, 60s) linear infinite;
+}
+.cert-grid.is-marquee:hover .cert-track,
+.cert-grid.is-marquee:focus-within .cert-track {
+  animation-play-state: paused;   /* berhenti saat disorot / disentuh */
+}
+.cert-track .cert { flex: 0 0 340px; }
+
+@keyframes certScroll {
+  to { transform: translateX(calc(-50% - 11px)); }  /* 11px = setengah gap */
+}
+
+@media (max-width: 640px) {
+  .cert-track .cert { flex: 0 0 min(78vw, 300px); }
+}
+
+/* Kalau perangkat mengaktifkan "reduce motion": tidak bergerak, bisa digeser manual */
+@media (prefers-reduced-motion: reduce) {
+  .cert-grid.is-marquee { overflow-x: auto; }
+  .cert-track { animation: none; }
+}
+/* Sertifikat: selebar layar (full-bleed) */
+.cert-grid.is-marquee {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 8px 0 16px;
+  /* pudar halus di ujung kiri-kanan (opsional, hapus 2 baris ini kalau tidak mau) */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+/* Kartu sedikit lebih besar di layar lebar */
+@media (min-width: 1200px) {
+  .cert-track .cert { flex: 0 0 380px; }
+}
+/* ===== Perbaikan mockup di HP ===== */
+@media (max-width: 640px) {
+
+  /* --- Mockup e-learning (desktop + HP) --- */
+  .mock {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 420px;
+    height: auto !important;
+    margin: 0 auto 40px !important;
+    padding: 0 !important;
+  }
+  .mock .desktop {
+    position: relative !important;
+    width: 86% !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .mock > .phone {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: -28px !important;
+    top: auto !important;
+    left: auto !important;
+    width: 30% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: 9 / 19;
+    transform: none !important;
+  }
+  .mock > .phone .screen {
+    width: 100%;
+    height: 100%;
+    font-size: .5rem;
+    overflow: hidden;
+  }
+
+  /* --- Mockup social media (3 HP per akun) --- */
+  .accounts { align-items: flex-start !important; }
+  .accounts .account { height: auto !important; min-height: 0 !important; }
+  .phones {
+    align-items: flex-start !important;
+    justify-content: center;
+    gap: 10px !important;
+  }
+  .phones figure {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 !important;
+    top: auto !important;
+    transform: none !important;   /* hilangkan efek bertingkat */
+  }
+  .phones .phone {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 9 / 19;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .phones .phone .screen { height: 100%; }
+  .phones figcaption {
+    margin-top: 8px;
+    font-size: .7rem;
+    text-align: center;
+  }
+}
+/* ===== Rapikan HP mockup (social media) di layar kecil ===== */
+@media (max-width: 640px) {
+
+  /* Bentuk HP: sudut lebih kecil, bingkai & bayangan lebih tipis */
+  .phones .phone {
+    border-radius: 16px !important;
+    border-width: 3px !important;
+    box-shadow: 3px 3px 0 rgba(43, 34, 36, .25) !important;
+    aspect-ratio: 9 / 18 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+  .phones .phone .screen {
+    border-radius: 12px !important;
+    overflow: hidden;
+  }
+  .phones .phone .screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  /* "poni" / notch HP diperkecil */
+  .phones .phone::before,
+  .phones .phone::after {
+    transform: scale(.55);
+    transform-origin: top center;
+  }
+
+  /* Kartu akun: padding lebih pas, tanpa ruang kosong di bawah */
+  .account {
+    padding: 20px 16px 16px !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .account .phones { margin-top: 18px; margin-bottom: 0 !important; }
+  .account figure:last-child { margin-bottom: 0 !important; }
+
+  /* Hilangkan jarak berlebih sebelum section awards */
+  #accounts { margin-bottom: 0 !important; padding-bottom: 8px !important; }
+  .wrap:has(#accounts) { padding-bottom: 0 !important; }
+  #awards { padding-top: 32px !important; }
+}
