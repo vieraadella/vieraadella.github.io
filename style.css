@@ -328,6 +328,15 @@ section[id], header[id], div[id] { scroll-margin-top: 110px; }
   .pill:hover, .btn:hover { transform: none; }
 }
 
+/* kemiringan kartu berdasarkan data-tilt (tetap sama setelah scroll berputar) */
+.frame[data-tilt="0"] { transform: rotate(-1.5deg); }
+.frame[data-tilt="1"] { transform: rotate(1.5deg); }
+.frame[data-tilt]:hover { transform: rotate(0) translateY(-4px); }
+@media (hover: none) {
+  .frame[data-tilt="0"]:hover { transform: rotate(-1.5deg); }
+  .frame[data-tilt="1"]:hover { transform: rotate(1.5deg); }
+}
+
 /* =====================================================================
    MOBILE (<= 640px) — SATU blok rapi, menggantikan semua override lama
    ===================================================================== */
@@ -392,7 +401,7 @@ section[id], header[id], div[id] { scroll-margin-top: 110px; }
   /* --- desain grafis --- */
   .rail-head { gap: 14px; align-items: flex-start; }
   .rail.frames { padding-top: 12px; padding-bottom: 24px; }
-  .frame, .frame:nth-child(even) {
+  .frame, .frame:nth-child(even), .frame[data-tilt], .frame[data-tilt]:hover {
     flex: 0 0 min(72vw, 280px); transform: none; transition: none; box-shadow: 4px 4px 0 var(--ink);
   }
 
