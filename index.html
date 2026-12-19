@@ -412,13 +412,55 @@
 <footer>© 2026 Viera Adella.</footer>
 
 <script>
-document.querySelectorAll('.arrows button').forEach(b=>{
-  b.onclick=()=>{
-    const r=document.getElementById(b.dataset.rail);
-    const d=b.dataset.dir==='next'?1:-1;
-    r.scrollBy({left:d*(r.firstElementChild.offsetWidth+18),behavior:'smooth'});
+// Scroll samping yang berputar (loop): setelah kartu terakhir, kembali ke kartu pertama
+function loopRail(rail) {
+  const orig = Array.from(rail.children);
+  if (orig.length < 2) return;
+  const makeClone = el => {
+    const c = el.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a,button').forEach(a => a.tabIndex = -1);
+    return c;
+  };
+  orig.forEach((el, i) => { el.dataset.tilt = i % 2; });          // kemiringan kartu tetap sama di semua salinan
+  orig.forEach(el => rail.insertBefore(makeClone(el), orig[0]));   // salinan di depan
+  orig.forEach(el => rail.appendChild(makeClone(el)));             // salinan di belakang
+
+  const n = orig.length;
+  const setW = () => rail.children[n].offsetLeft - rail.children[0].offsetLeft; // lebar 1 set kartu
+  const toMiddle = () => { rail.scrollLeft = setW(); };
+  toMiddle();
+  window.addEventListener('load', toMiddle);
+
+  let timer, pressed = false;
+  const wrap = () => {
+    if (pressed) return;
+    const w = setW(), x = rail.scrollLeft;
+    let nx = null;
+    if (x < w * 0.5) nx = x + w;
+    else if (x >= w * 1.5) nx = x - w;
+    if (nx === null) return;
+    rail.style.scrollSnapType = 'none';        // lompat tanpa efek snap
+    rail.scrollLeft = nx;
+    requestAnimationFrame(() => { rail.style.scrollSnapType = ''; });
+  };
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(wrap, 140); };
+  rail.addEventListener('scroll', schedule, { passive: true });
+  ['touchstart', 'mousedown'].forEach(t => rail.addEventListener(t, () => { pressed = true; }, { passive: true }));
+  ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(t => rail.addEventListener(t, () => { pressed = false; schedule(); }, { passive: true }));
+}
+loopRail(document.getElementById('frames'));
+loopRail(document.getElementById('accounts'));
+
+document.querySelectorAll('.arrows button').forEach(b => {
+  b.onclick = () => {
+    const r = document.getElementById(b.dataset.rail);
+    const d = b.dataset.dir === 'next' ? 1 : -1;
+    const step = r.children[1].offsetLeft - r.children[0].offsetLeft;   // lebar kartu + jarak
+    r.scrollBy({ left: d * step, behavior: 'smooth' });
   };
 });
+
 // Sertifikat: bikin jalur yang bergeser terus (duplikat kartu untuk loop mulus)
 (function () {
   const grid = document.querySelector('.cert-grid');
